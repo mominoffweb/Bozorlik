@@ -1,0 +1,72 @@
+{
+  "sessions": [
+    {
+      "id": "1938384946:1938384946",
+      "data": {
+        "language": "uz",
+        "filial": "Ishtixon tumani",
+        "__scenes": {},
+        "location": "https://maps.apple.com/maps?ll=39.96547438587122,66.48605461535415&q=39.96547438587122,66.48605461535415&t=m"
+      }
+    },
+    {
+      "id": "7665105184:7665105184",
+      "data": {
+        "language": "uz",
+        "__scenes": {
+          "current": "ANKETA_SCENE",
+          "state": {
+            "data": {
+              "vakansiya": "Rasta sotuvchisi",
+              "filial": "Chelak shahri",
+              "location": "https://maps.apple.com/maps?ll=39.9132549934573,66.8610867919285&q=39.9132549934573,66.8610867919285&t=m",
+              "fish": "Rasta sotuvchisi",
+              "phone": "+998508553907"
+            }
+          },
+          "cursor": 3
+        },
+        "filial": "Chelak shahri",
+        "location": "https://maps.apple.com/maps?ll=39.9132549934573,66.8610867919285&q=39.9132549934573,66.8610867919285&t=m"
+      }
+    },
+    {
+      "id": "5753688363:5753688363",
+      "data": {
+        "language": "uz",
+        "__scenes": {},
+        "filial": "Mitan shahri",
+        "location": "https://maps.apple.com/maps?ll=40.0081026689143,66.5489255793072&q=40.0081026689143,66.5489255793072&t=m"
+      }
+    },
+    {
+      "id": "7555796133:7555796133",
+      "data": {
+        "language": "uz",
+        "filial": "Chelak shahri",
+        "location": "https://maps.apple.com/maps?ll=39.9132549934573,66.8610867919285&q=39.9132549934573,66.8610867919285&t=m"
+      }
+    },
+    {
+      "id": "5749891668:5749891668",
+      "data": {
+        "language": "uz",
+        "filial": "Mitan shahri",
+        "location": "https://maps.apple.com/maps?ll=40.0081026689143,66.5489255793072&q=40.0081026689143,66.5489255793072&t=m",
+        "__scenes": {
+          "current": "ANKETA_SCENE",
+          "state": {
+            "data": {
+              "vakansiya": "Sotuvchi kassir",
+              "filial": "Mitan shahri",
+              "location": "https://maps.apple.com/maps?ll=40.0081026689143,66.5489255793072&q=40.0081026689143,66.5489255793072&t=m",
+              "fish": "Akbaralitev Jasur",
+              "phone": "998930487798"
+            }
+          },
+          "cursor": 3
+        }
+      }
+    }
+  ]
+}
