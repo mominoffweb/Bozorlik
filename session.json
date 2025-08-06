@@ -4,9 +4,12 @@
       "id": "1938384946:1938384946",
       "data": {
         "language": "uz",
-        "filial": "Ishtixon tumani",
+        "filial": "Chelak shahri",
         "__scenes": {},
-        "location": "https://maps.apple.com/maps?ll=39.96547438587122,66.48605461535415&q=39.96547438587122,66.48605461535415&t=m"
+        "location": {
+          "lat": 39.9132549934573,
+          "lon": 66.8610867919285
+        }
       }
     },
     {
@@ -17,17 +20,22 @@
           "current": "ANKETA_SCENE",
           "state": {
             "data": {
-              "vakansiya": "Rasta sotuvchisi",
+              "vakansiya": "Tozalash xodimasi",
               "filial": "Chelak shahri",
-              "location": "https://maps.apple.com/maps?ll=39.9132549934573,66.8610867919285&q=39.9132549934573,66.8610867919285&t=m",
-              "fish": "Rasta sotuvchisi",
-              "phone": "+998508553907"
+              "location": {
+                "lat": 39.9132549934573,
+                "lon": 66.8610867919285
+              },
+              "fish": "Tozalash xodimasi"
             }
           },
-          "cursor": 3
+          "cursor": 1
         },
         "filial": "Chelak shahri",
-        "location": "https://maps.apple.com/maps?ll=39.9132549934573,66.8610867919285&q=39.9132549934573,66.8610867919285&t=m"
+        "location": {
+          "lat": 39.9132549934573,
+          "lon": 66.8610867919285
+        }
       }
     },
     {
@@ -66,6 +74,18 @@
           },
           "cursor": 3
         }
+      }
+    },
+    {
+      "id": "7884955446:7884955446",
+      "data": {
+        "language": "uz",
+        "filial": "Ishtixon tumani",
+        "location": {
+          "lat": 39.96547438587122,
+          "lon": 66.48605461535415
+        },
+        "__scenes": {}
       }
     }
   ]

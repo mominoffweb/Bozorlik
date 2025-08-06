@@ -67,30 +67,46 @@ bot.hears(
   ["Mitan shahri", "Ishtixon tumani", "Kattaqo'rg'on shahri", "Chelak shahri"],
   (ctx) => {
     ctx.session.filial = ctx.message.text;
+
+    // Lokatsiyalarni lat, lon ko'rinishida beraman
     const locations = {
-      "Mitan shahri":
-        "https://maps.apple.com/maps?ll=40.0081026689143,66.5489255793072&q=40.0081026689143,66.5489255793072&t=m",
-      "Ishtixon tumani":
-        "https://maps.apple.com/maps?ll=39.96547438587122,66.48605461535415&q=39.96547438587122,66.48605461535415&t=m",
-      "Kattaqo'rg'on shahri":
-        "https://maps.apple.com/maps?ll=39.892333200330526,66.26725155133246&q=39.892333200330526,66.26725155133246&t=m",
-      "Chelak shahri":
-        "https://maps.apple.com/maps?ll=39.9132549934573,66.8610867919285&q=39.9132549934573,66.8610867919285&t=m",
+      "Mitan shahri": { lat: 40.0081026689143, lon: 66.5489255793072 },
+      "Ishtixon tumani": { lat: 39.96547438587122, lon: 66.48605461535415 },
+      "Kattaqo'rg'on shahri": {
+        lat: 39.892333200330526,
+        lon: 66.26725155133246,
+      },
+      "Chelak shahri": { lat: 39.9132549934573, lon: 66.8610867919285 },
     };
-    ctx.session.location = locations[ctx.session.filial];
+
+    const selectedLocation = locations[ctx.session.filial];
+    ctx.session.location = selectedLocation;
+
     const message =
       ctx.session.language === "uz"
-        ? `Tanlangan filial: ${ctx.session.filial}\nLokatsiya: [Bosing uchun havola](${ctx.session.location})\nQaysi lavozimda ishlamoqchisiz?`
-        : `Выбранный филиал: ${ctx.session.filial}\nЛокация: [Нажмите для ссылки](${ctx.session.location})\nКакую должность вы хотите занять?`;
-    ctx.replyWithMarkdown(
-      message,
-      Markup.keyboard([
-        ["Sotuvchi kassir", "Rasta sotuvchisi"],
-        ["Ombor mudiri", "Tozalash xodimasi"],
-        ["Novvoy yordamchisi", "Oshpaz"],
-        ["⬅️ Orqaga", "🏠 Bosh sahifa"],
-      ]).resize()
-    );
+        ? `📍 *Manzil:* ${ctx.session.filial}\n🔍 *Mo'ljal:* Siz tanlagan hudud`
+        : `📍 *Адрес:* ${ctx.session.filial}\n🔍 *Ориентир:* Выбранный регион`;
+
+    // Avval matn yuboramiz
+    ctx.replyWithMarkdown(message).then(() => {
+      // Keyin location yuboramiz
+      ctx
+        .replyWithLocation(selectedLocation.lat, selectedLocation.lon)
+        .then(() => {
+          // Keyin lavozim so'raymiz
+          ctx.reply(
+            ctx.session.language === "uz"
+              ? "Qaysi lavozimda ishlamoqchisiz?"
+              : "Какую должность вы хотите занять?",
+            Markup.keyboard([
+              ["Sotuvchi kassir", "Rasta sotuvchisi"],
+              ["Ombor mudiri", "Tozalash xodimasi"],
+              ["Novvoy yordamchisi", "Oshpaz"],
+              ["⬅️ Orqaga", "🏠 Bosh sahifa"],
+            ]).resize()
+          );
+        });
+    });
   }
 );
 
@@ -103,17 +119,21 @@ const anketaScene = new Scenes.WizardScene(
       filial: ctx.session.filial,
       location: ctx.session.location,
     };
+
     ctx.reply(
       ctx.session.language === "uz"
         ? "F.I.Sh kiriting:\n<i> masalan: Mo'minov Jamshidbek Ergashaliyevich</i>"
         : "Введите Ф.И.О:\n<i>например: Муминов Джамшидбек Эргашалиевич</i>",
       {
         parse_mode: "HTML",
-        reply_markup: Markup.keyboard([
-          ["⬅️ Orqaga", "🏠 Bosh sahifa"],
-        ]).resize(),
+        reply_markup: {
+          keyboard: [["⬅️ Orqaga", "🏠 Bosh sahifa"]],
+          resize_keyboard: true,
+          one_time_keyboard: true, // 👉 bu yer orqali eski tugmalarni o‘chiramiz
+        },
       }
     );
+
     // F.I.Sh majburiy qilish uchun shart
     if (!ctx.message || !ctx.message.text || ctx.message.text.trim() === "") {
       ctx.reply(
@@ -122,13 +142,16 @@ const anketaScene = new Scenes.WizardScene(
           : "Пожалуйста, заполните Ф.И.О! Это обязательное поле.",
         {
           parse_mode: "HTML",
-          reply_markup: Markup.keyboard([
-            ["⬅️ Orqaga", "🏠 Bosh sahifa"],
-          ]).resize(),
+          reply_markup: {
+            keyboard: [["⬅️ Orqaga", "🏠 Bosh sahifa"]],
+            resize_keyboard: true,
+            one_time_keyboard: true, // 👉 bu yer orqali eski tugmalarni o‘chiramiz
+          },
         }
       );
-      return; // Keyingi bosqichga o'tmaydi
+      return;
     }
+
     ctx.wizard.state.data.fish = ctx.message.text;
     return ctx.wizard.next();
   },
@@ -184,7 +207,9 @@ const anketaScene = new Scenes.WizardScene(
     }
     ctx.wizard.state.data.birthDate = ctx.message.text;
     ctx.reply(
-      ctx.session.language === "uz" ? "Yashash manzili to'liq:" : "Адрес проживания:",
+      ctx.session.language === "uz"
+        ? "Yashash manzili to'liq:"
+        : "Адрес проживания:",
       Markup.keyboard([["⬅️ Orqaga", "🏠 Bosh sahifa"]]).resize()
     );
     return ctx.wizard.next();
@@ -341,7 +366,9 @@ const anketaScene = new Scenes.WizardScene(
     }
     ctx.wizard.state.data.salary = ctx.message.text;
     ctx.reply(
-      ctx.session.language === "uz" ? "Rasm yuboring:" : "Отправьте фото:",
+      ctx.session.language === "uz"
+        ? "Rasmingizni yuboring:"
+        : "Отправьте фото:",
       Markup.keyboard([["⬅️ Orqaga", "🏠 Bosh sahifa"]]).resize()
     );
     return ctx.wizard.next();
