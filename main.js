@@ -599,14 +599,16 @@ bot.hears("🏠 Bosh sahifa", (ctx) => {
 });
 
 // Botni ishga tushirish
-bot
-  .launch()
-  .then(() => {
-    console.log("Bot ishga tushdi 🚀");
-  })
-  .catch((err) => {
-    console.error("Botni ishga tushirishda xato:", err);
-  });
+bot.start((ctx) => ctx.reply("Salom! Men ishlayapman ✅"));
+
+(async () => {
+  try {
+    await bot.launch();
+    console.log("Bot muvaffaqiyatli ishga tushdi ✅");
+  } catch (error) {
+    console.error("Botni ishga tushirishda xato:", error);
+  }
+})();
 
 // Graceful shutdown
 process.once("SIGINT", () => bot.stop("SIGINT"));
