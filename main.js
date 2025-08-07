@@ -1,7 +1,7 @@
 const { Telegraf, Markup, Scenes } = require("telegraf");
 const session = require("telegraf-session-local");
 
-const bot = new Telegraf("8131737610:AAHmw05JqCpLLX5noBNTQVTG7T5ml1HDqOM");
+const bot = new Telegraf("8131737610:AAE8KRLHR5NJtox1v1JwoaK0qjrMXSgFPwI");
 
 // Kanal ID
 const CHANNEL_ID = "-1002758493531";
@@ -214,8 +214,8 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
-ctx.wizard.state.data = ctx.wizard.state.data || {};
-ctx.wizard.state.data.birthDate = ctx.message.text;
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
+    ctx.wizard.state.data.birthDate = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
         ? "Yashash manzili to'liq:"
