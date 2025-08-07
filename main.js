@@ -1,7 +1,7 @@
 const { Telegraf, Markup, Scenes } = require("telegraf");
 const session = require("telegraf-session-local");
 
-const bot = new Telegraf("8131737610:AAE8KRLHR5NJtox1v1JwoaK0qjrMXSgFPwI");
+const bot = new Telegraf("8131737610:AAGdMy5AMsIsjVjmPjwiLhQJGcnwzchrqh8");
 
 // Kanal ID
 const CHANNEL_ID = "-1002758493531";
