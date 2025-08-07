@@ -163,7 +163,9 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.fish = ctx.message.text;
+
     ctx.reply(
       ctx.session.language === "uz"
         ? "Telefon raqamini yuboring:"
@@ -184,11 +186,18 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    // Avval .data obyektini yaratamiz, agar mavjud bo'lmasa
+    if (!ctx.wizard.state.data) {
+      ctx.wizard.state.data = {};
+    }
+
+    // Keyin kontakt bor-yo‘qligini tekshiramiz
     if (ctx.message.contact) {
       ctx.wizard.state.data.phone = ctx.message.contact.phone_number;
     } else {
       ctx.wizard.state.data.phone = "Ma'lumot yo'q";
     }
+
     ctx.reply(
       ctx.session.language === "uz"
         ? `Telefon: ${ctx.wizard.state.data.phone}\nTug'ilgan sana:`
@@ -205,7 +214,8 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
-    ctx.wizard.state.data.birthDate = ctx.message.text;
+ctx.wizard.state.data = ctx.wizard.state.data || {};
+ctx.wizard.state.data.birthDate = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
         ? "Yashash manzili to'liq:"
