@@ -5,21 +5,7 @@
       "data": {
         "language": "uz",
         "filial": "Chelak shahri",
-        "__scenes": {
-          "current": "ANKETA_SCENE",
-          "state": {
-            "data": {
-              "vakansiya": "Sotuvchi kassir",
-              "filial": "Chelak shahri",
-              "location": {
-                "lat": 39.9132549934573,
-                "lon": 66.8610867919285
-              },
-              "fish": "Sotuvchi kassir"
-            }
-          },
-          "cursor": 1
-        },
+        "__scenes": {},
         "location": {
           "lat": 39.9132549934573,
           "lon": 66.8610867919285
@@ -104,6 +90,13 @@
     },
     {
       "id": "6915945667:6915945667",
+      "data": {
+        "__scenes": {},
+        "language": "uz"
+      }
+    },
+    {
+      "id": "-1002758493531:1938384946",
       "data": {
         "__scenes": {}
       }
