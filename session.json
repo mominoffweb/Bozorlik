@@ -4,11 +4,27 @@
       "id": "1938384946:1938384946",
       "data": {
         "language": "uz",
-        "filial": "Chelak shahri",
-        "__scenes": {},
+        "filial": "Ishtixon tumani",
+        "__scenes": {
+          "current": "ANKETA_SCENE",
+          "state": {
+            "data": {
+              "vakansiya": "Oshpaz",
+              "filial": "Ishtixon tumani",
+              "location": {
+                "lat": 39.96547438587122,
+                "lon": 66.48605461535415
+              },
+              "fish": "Alisher",
+              "phone": "+998936417868",
+              "birthDate": "12.08.2003"
+            }
+          },
+          "cursor": 4
+        },
         "location": {
-          "lat": 39.9132549934573,
-          "lon": 66.8610867919285
+          "lat": 39.96547438587122,
+          "lon": 66.48605461535415
         }
       }
     },
@@ -85,6 +101,12 @@
           "lat": 39.96547438587122,
           "lon": 66.48605461535415
         },
+        "__scenes": {}
+      }
+    },
+    {
+      "id": "6915945667:6915945667",
+      "data": {
         "__scenes": {}
       }
     }
