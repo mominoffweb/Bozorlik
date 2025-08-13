@@ -12,6 +12,19 @@ const localSession = new session({
 });
 bot.use(localSession.middleware());
 
+// const fs = require("fs");
+// const path = require("path");
+// const { LocalSession } = require("telegraf-session-local");
+// const { Telegraf, Markup, Scenes } = require("telegraf");
+
+// const bot = new Telegraf("TOKEN");
+
+// const localSession = new LocalSession();
+// bot.use(localSession.middleware());
+
+// bot.start((ctx) => ctx.reply("Salom"));
+// bot.launch();
+
 // Start komandasi: Til tanlash
 bot.start((ctx) => {
   ctx.reply(
