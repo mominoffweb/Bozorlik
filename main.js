@@ -77,7 +77,12 @@ bot.hears("2️⃣ Ish o‘rinlari", (ctx) => {
 
 // Lokalizatsiya va Google Maps lokatsiyasi
 bot.hears(
-  ["Mitan shahri, Namuna MFY, Amir Temur ko'chasi, 12-uy", "Ishtixon tumani,Alisher Navoiy ko'chasi,26", "Kattaqo'rg'on shahri,O'rikzor mahallasi,Ulug'bek Barnoyev shoh ko'chasi,54-uy", "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A"],
+  [
+    "Mitan shahri, Namuna MFY, Amir Temur ko'chasi, 12-uy",
+    "Ishtixon tumani,Alisher Navoiy ko'chasi,26",
+    "Kattaqo'rg'on shahri,O'rikzor mahallasi,Ulug'bek Barnoyev shoh ko'chasi,54-uy",
+    "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A",
+  ],
   (ctx) => {
     ctx.session.filial = ctx.message.text;
 
