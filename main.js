@@ -81,20 +81,30 @@ bot.hears(
     "Mitan shahri, Namuna MFY, Amir Temur ko'chasi, 12-uy",
     "Ishtixon tumani, Alisher Navoiy ko'chasi, 26",
     "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy",
-    "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A"
+    "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A",
   ],
   (ctx) => {
     ctx.session.filial = ctx.message.text;
 
     // Lokatsiyalarni lat, lon ko'rinishida beraman
     const locations = {
-      "Mitan shahri": { lat: 40.0081026689143, lon: 66.5489255793072 },
-      "Ishtixon tumani": { lat: 39.96547438587122, lon: 66.48605461535415 },
-      "Kattaqo'rg'on shahri": {
-        lat: 39.892333200330526,
-        lon: 66.26725155133246,
+      "Mitan shahri, Namuna MFY, Amir Temur ko'chasi, 12-uy": {
+        lat: 40.0081026689143,
+        lon: 66.5489255793072,
       },
-      "Chelak shahri": { lat: 39.9132549934573, lon: 66.8610867919285 },
+      "Ishtixon tumani, Alisher Navoiy ko'chasi, 26": {
+        lat: 39.96547438587122,
+        lon: 66.48605461535415,
+      },
+      "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy":
+        {
+          lat: 39.892333200330526,
+          lon: 66.26725155133246,
+        },
+      "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A": {
+        lat: 39.9132549934573,
+        lon: 66.8610867919285,
+      },
     };
 
     const selectedLocation = locations[ctx.session.filial];
