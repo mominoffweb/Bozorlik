@@ -61,49 +61,36 @@ bot.hears("1️⃣ Biz haqimizda", (ctx) => {
 
 // 2> Ish o‘rinlari
 bot.hears(
-  [
-    "Mitan shahri, Namuna MFY, Amir Temur ko'chasi, 12-uy",
-    "Ishtixon tumani, Alisher Navoiy ko'chasi, 26",
-    "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy",
-    "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A",
-  ],
+  ["Mitan shahri", "Ishtixon tumani", "Kattaqo'rg'on shahri", "Chelak shahri"],
   (ctx) => {
     ctx.session.filial = ctx.message.text;
 
-    // To‘liq manzil -> kalit sifatida ishlatamiz
+    // Lokatsiyalarni lat, lon ko'rinishida beraman
     const locations = {
-      "Mitan shahri, Namuna MFY, Amir Temur ko'chasi, 12-uy": {
-        lat: 40.0081026689143,
-        lon: 66.5489255793072,
+      "Mitan shahri": { lat: 40.0081026689143, lon: 66.5489255793072 },
+      "Ishtixon tumani": { lat: 39.96547438587122, lon: 66.48605461535415 },
+      "Kattaqo'rg'on shahri": {
+        lat: 39.892333200330526,
+        lon: 66.26725155133246,
       },
-      "Ishtixon tumani, Alisher Navoiy ko'chasi, 26": {
-        lat: 39.96547438587122,
-        lon: 66.48605461535415,
-      },
-      "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy":
-        { lat: 39.892333200330526, lon: 66.26725155133246 },
-      "Chelak shahri, Xo'jaobod MFY, Mashrab ko'chasi, 66A": {
-        lat: 39.9132549934573,
-        lon: 66.8610867919285,
-      },
+      "Chelak shahri": { lat: 39.9132549934573, lon: 66.8610867919285 },
     };
 
     const selectedLocation = locations[ctx.session.filial];
     ctx.session.location = selectedLocation;
-
-    if (!selectedLocation) {
-      return ctx.reply("❌ Ushbu manzil uchun koordinata topilmadi.");
-    }
 
     const message =
       ctx.session.language === "uz"
         ? `📍 *Manzil:* ${ctx.session.filial}\n🔍 *Mo'ljal:* Siz tanlagan hudud`
         : `📍 *Адрес:* ${ctx.session.filial}\n🔍 *Ориентир:* Выбранный регион`;
 
+    // Avval matn yuboramiz
     ctx.replyWithMarkdown(message).then(() => {
+      // Keyin location yuboramiz
       ctx
         .replyWithLocation(selectedLocation.lat, selectedLocation.lon)
         .then(() => {
+          // Keyin lavozim so'raymiz
           ctx.reply(
             ctx.session.language === "uz"
               ? "Qaysi lavozimda ishlamoqchisiz?"
