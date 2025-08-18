@@ -63,10 +63,27 @@ bot.hears("1️⃣ Biz haqimizda", (ctx) => {
 });
 
 // 2> Ish o‘rinlari
+bot.hears("2️⃣ Ish o‘rinlari", (ctx) => {
+  const message =
+    ctx.session.language === "uz"
+      ? "Keling, anketangizni yaratamiz.\nIshlamoqchi bo‘lgan hududni tanlang:"
+      : "Давайте создадим вашу анкету.\nВыберите область, в которой вы хотите работать:";
+  ctx.reply(
+    message,
+    Markup.keyboard([
+      ["Mitan shahri", "Ishtixon tumani"],
+      ["Kattaqo'rg'on shahri", "Chelak shahri"],
+      ["⬅️ Orqaga", "🏠 Bosh sahifa"],
+    ]).resize()
+  );
+});
+
+// Lokalizatsiya va Google Maps lokatsiyasi
 bot.hears(
   ["Mitan shahri", "Ishtixon tumani", "Kattaqo'rg'on shahri", "Chelak shahri"],
   (ctx) => {
     ctx.session.filial = ctx.message.text;
+
     // Lokatsiyalarni lat, lon ko'rinishida beraman
     const locations = {
       "Mitan shahri": { lat: 40.0081026689143, lon: 66.5489255793072 },
