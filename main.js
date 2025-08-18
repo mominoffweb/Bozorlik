@@ -63,7 +63,6 @@ bot.hears("1️⃣ Biz haqimizda", (ctx) => {
 bot.hears(
   ["Mitan shahri", "Ishtixon tumani", "Kattaqo'rg'on shahri", "Chelak shahri"],
   (ctx) => {
-    ctx.session = ctx.session || {};
     ctx.session.filial = ctx.message.text;
     // Lokatsiyalarni lat, lon ko'rinishida beraman
     const locations = {
