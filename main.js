@@ -36,6 +36,9 @@ bot.start((ctx) => {
 // Til tanlash va asosiy menyu
 bot.hears(["🇺🇿 Uzbekcha", "🇷🇺 Русский"], (ctx) => {
   ctx.session.language = ctx.message.text === "🇺🇿 Uzbekcha" ? "uz" : "ru";
+  bot.hears(/.*/, (ctx) => {
+    console.log("👉 Bosilgan tugma texti:", ctx.message.text);
+  });
   ctx.reply(
     ctx.session.language === "uz"
       ? "Menyudan birini tanlang:"
