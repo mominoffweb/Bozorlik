@@ -63,36 +63,38 @@ bot.hears("1️⃣ Biz haqimizda", (ctx) => {
 });
 
 // 2> Ish o‘rinlari
-bot.hears("2️⃣ Ish o‘rinlari", (ctx) => {
-  const message =
-    ctx.session.language === "uz"
-      ? "Keling, anketangizni yaratamiz.\nIshlamoqchi bo‘lgan hududni tanlang:"
-      : "Давайте создадим вашу анкету.\nВыберите область, в которой вы хотите работать:";
-  ctx.reply(
-    message,
-    Markup.keyboard([
-      ["Mitan shahri", "Ishtixon tumani"],
-      ["Kattaqo'rg'on shahri", "Chelak shahri"],
-      ["⬅️ Orqaga", "🏠 Bosh sahifa"],
-    ]).resize()
-  );
-});
-
-// Lokalizatsiya va Google Maps lokatsiyasi
 bot.hears(
   ["Mitan shahri", "Ishtixon tumani", "Kattaqo'rg'on shahri", "Chelak shahri"],
   (ctx) => {
     ctx.session.filial = ctx.message.text;
 
-    // Lokatsiyalarni lat, lon ko'rinishida beraman
+    // Lokatsiyalarni lat, lon, manzil va mo‘ljal bilan
     const locations = {
-      "Mitan shahri": { lat: 40.0081026689143, lon: 66.5489255793072 },
-      "Ishtixon tumani": { lat: 39.96547438587122, lon: 66.48605461535415 },
+      "Mitan shahri": {
+        lat: 40.0081026689143,
+        lon: 66.5489255793072,
+        manzil: "Mitan shaharchasi, Namuna MFY, Amir Temur ko'chasi, 12-uy",
+        moljal: "Mitan shahar dehqon bozori yonida",
+      },
+      "Ishtixon tumani": {
+        lat: 39.96547438587122,
+        lon: 66.48605461535415,
+        manzil: "Ishtixon tumani, Alisher Navoiy ko‘chasi, 26",
+        moljal: "Ishtixon tuman markazida",
+      },
       "Kattaqo'rg'on shahri": {
         lat: 39.892333200330526,
         lon: 66.26725155133246,
+        manzil:
+          "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy",
+        moljal: "Kirpichniy chorraxasida",
       },
-      "Chelak shahri": { lat: 39.9132549934573, lon: 66.8610867919285 },
+      "Chelak shahri": {
+        lat: 39.9132549934573,
+        lon: 66.8610867919285,
+        manzil: "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+        moljal: '"Fayz Osh" markazi yonida',
+      },
     };
 
     const selectedLocation = locations[ctx.session.filial];
@@ -100,8 +102,8 @@ bot.hears(
 
     const message =
       ctx.session.language === "uz"
-        ? `📍 *Manzil:* ${ctx.session.filial}\n🔍 *Mo'ljal:* Siz tanlagan hudud`
-        : `📍 *Адрес:* ${ctx.session.filial}\n🔍 *Ориентир:* Выбранный регион`;
+        ? `📍 *Manzil:* ${selectedLocation.manzil}\n🔍 *Mo'ljal:* ${selectedLocation.moljal}`
+        : `📍 *Адрес:* ${selectedLocation.manzil}\n🔍 *Ориентир:* ${selectedLocation.moljal}`;
 
     // Avval matn yuboramiz
     ctx.replyWithMarkdown(message).then(() => {
