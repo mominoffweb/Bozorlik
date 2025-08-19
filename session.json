@@ -3,8 +3,8 @@
     {
       "id": "1938384946:1938384946",
       "data": {
-        "language": "ru",
-        "filial": "Chelak shahri",
+        "language": "uz",
+        "filial": "Ishtixon tumani",
         "__scenes": {
           "current": "ANKETA_SCENE",
           "state": {
@@ -23,10 +23,10 @@
           "cursor": 1
         },
         "location": {
-          "lat": 39.9132549934573,
-          "lon": 66.8610867919285,
-          "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
-          "landmark": "\"Fayz Osh\" markazi yonida"
+          "lat": 39.96547438587122,
+          "lon": 66.48605461535415,
+          "address": "Ishtixon tumani, Alisher Navoiy ko‘chasi, 26",
+          "landmark": "Ishtixon tuman markazida"
         }
       }
     },
@@ -38,13 +38,15 @@
           "current": "ANKETA_SCENE",
           "state": {
             "data": {
-              "vakansiya": "Tozalash xodimasi",
+              "vakansiya": "Oshpaz",
               "filial": "Chelak shahri",
               "location": {
                 "lat": 39.9132549934573,
-                "lon": 66.8610867919285
+                "lon": 66.8610867919285,
+                "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+                "landmark": "\"Fayz Osh\" markazi yonida"
               },
-              "fish": "Tozalash xodimasi"
+              "fish": "Oshpaz"
             }
           },
           "cursor": 1
@@ -52,7 +54,9 @@
         "filial": "Chelak shahri",
         "location": {
           "lat": 39.9132549934573,
-          "lon": 66.8610867919285
+          "lon": 66.8610867919285,
+          "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+          "landmark": "\"Fayz Osh\" markazi yonida"
         }
       }
     },
@@ -156,6 +160,18 @@
       "data": {
         "language": "uz",
         "__scenes": {}
+      }
+    },
+    {
+      "id": "5646716003:5646716003",
+      "data": {
+        "filial": "Kattaqo'rg'on shahri",
+        "location": {
+          "lat": 39.892333200330526,
+          "lon": 66.26725155133246,
+          "address": "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy",
+          "landmark": "Kirpichniy chorraxasida"
+        }
       }
     }
   ]
