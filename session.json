@@ -3,12 +3,30 @@
     {
       "id": "1938384946:1938384946",
       "data": {
-        "language": "uz",
-        "filial": "Mitan shahri",
-        "__scenes": {},
+        "language": "ru",
+        "filial": "Chelak shahri",
+        "__scenes": {
+          "current": "ANKETA_SCENE",
+          "state": {
+            "data": {
+              "vakansiya": "Rasta sotuvchisi",
+              "filial": "Chelak shahri",
+              "location": {
+                "lat": 39.9132549934573,
+                "lon": 66.8610867919285,
+                "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+                "landmark": "\"Fayz Osh\" markazi yonida"
+              },
+              "fish": "Rasta sotuvchisi"
+            }
+          },
+          "cursor": 1
+        },
         "location": {
-          "lat": 40.0081026689143,
-          "lon": 66.5489255793072
+          "lat": 39.9132549934573,
+          "lon": 66.8610867919285,
+          "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+          "landmark": "\"Fayz Osh\" markazi yonida"
         }
       }
     },
