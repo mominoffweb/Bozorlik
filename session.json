@@ -5,23 +5,7 @@
       "data": {
         "language": "uz",
         "filial": "Ishtixon tumani",
-        "__scenes": {
-          "current": "ANKETA_SCENE",
-          "state": {
-            "data": {
-              "vakansiya": "Rasta sotuvchisi",
-              "filial": "Chelak shahri",
-              "location": {
-                "lat": 39.9132549934573,
-                "lon": 66.8610867919285,
-                "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
-                "landmark": "\"Fayz Osh\" markazi yonida"
-              },
-              "fish": "Rasta sotuvchisi"
-            }
-          },
-          "cursor": 1
-        },
+        "__scenes": {},
         "location": {
           "lat": 39.96547438587122,
           "lon": 66.48605461535415,
