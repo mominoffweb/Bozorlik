@@ -190,6 +190,7 @@ const anketaScene = new Scenes.WizardScene(
     return ctx.wizard.next();
   },
   (ctx) => {
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     if (
       ctx.message.text === "⬅️ Orqaga" ||
       ctx.message.text === "🏠 Bosh sahifa"
@@ -216,6 +217,7 @@ const anketaScene = new Scenes.WizardScene(
   },
   // Qolgan bosqichlar o'zgarmaydi...
   (ctx) => {
+    ctx.wizard.state.data === ctx.wizard.state.data || {};
     if (
       ctx.message.text === "⬅️ Orqaga" ||
       ctx.message.text === "🏠 Bosh sahifa"
@@ -244,6 +246,7 @@ const anketaScene = new Scenes.WizardScene(
     return ctx.wizard.next();
   },
   (ctx) => {
+    ctx.wizard.state.data === ctx.wizard.state.data || {};
     if (
       ctx.message.text === "⬅️ Orqaga" ||
       ctx.message.text === "🏠 Bosh sahifa"
@@ -262,6 +265,8 @@ const anketaScene = new Scenes.WizardScene(
     return ctx.wizard.next();
   },
   (ctx) => {
+    ctx.wizard.state.data === ctx.wizard.state.data || {};
+
     if (
       ctx.message.text === "⬅️ Orqaga" ||
       ctx.message.text === "🏠 Bosh sahifa"
