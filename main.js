@@ -197,7 +197,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
-    if (!ctx.message || !ctx.message.text){
+    if (!ctx.message || !ctx.message.text) {
       return;
     }
     ctx.wizard.state.data = ctx.wizard.state.data || {};
@@ -268,11 +268,11 @@ const anketaScene = new Scenes.WizardScene(
     ) {
       handleNavigation(ctx);
       return;
-    } 
-    if (!ctx.wizard.state.data){
+    }
+    if (!ctx.wizard.state.data) {
       ctx.wizard.state.data = {};
     }
-    // 
+    //
     ctx.wizard.state.data.address = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
@@ -282,24 +282,45 @@ const anketaScene = new Scenes.WizardScene(
     );
     return ctx.wizard.next();
   },
+  // 🔁 REPLACE shu stepni to‘liq shuni bilan
   (ctx) => {
-    if (
-      ctx.message &&
-      (ctx.message.text === "⬅️ Orqaga" ||
-        ctx.message.text === "🏠 Bosh sahifa")
-    ) {
+    // 🔒 ctx.message bo'lmasa ham yiqilmasin
+    const text = ctx.message && ctx.message.text ? ctx.message.text : null;
+
+    // ⬅️ Navigatsiya
+    if (text === "⬅️ Orqaga" || text === "🏠 Bosh sahifa") {
       handleNavigation(ctx);
       return;
     }
-    ctx.wizard.state.data.fatherInfo = ctx.message.text;
+
+    // ✅ .data doim mavjud bo'lsin
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
+
+    // 🧾 Faqat matn qabul qilamiz; bo'lmasa shu stepda qolamiz
+    if (!text || !text.trim()) {
+      ctx.reply(
+        ctx.session.language === "uz"
+          ? "Iltimos, otangizning F.I.Sh va ish joyini matn ko‘rinishida yuboring."
+          : "Пожалуйста, отправьте Ф.И.О и место работы отца текстом.",
+        Markup.keyboard([["⬅️ Orqaga", "🏠 Бош саҳифа"]]).resize()
+      );
+      return; // ❗️ shu stepda qoladi, next GA O'TMAYDI
+    }
+
+    // ✍️ Qiymatni yozamiz
+    ctx.wizard.state.data.fatherInfo = text.trim();
+
+    // ➡️ Keyingi savol
     ctx.reply(
       ctx.session.language === "uz"
         ? "Onangizning F.I.Sh va ish joyi:"
         : "Ф.И.О матери и место работы:",
       Markup.keyboard([["⬅️ Orqaga", "🏠 Bosh sahifa"]]).resize()
     );
+
     return ctx.wizard.next();
   },
+
   (ctx) => {
     if (
       ctx.message.text === "⬅️ Orqaga" ||
