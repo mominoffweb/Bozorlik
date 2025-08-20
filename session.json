@@ -18,29 +18,13 @@
       "id": "7665105184:7665105184",
       "data": {
         "language": "uz",
-        "__scenes": {
-          "current": "ANKETA_SCENE",
-          "state": {
-            "data": {
-              "vakansiya": "Oshpaz",
-              "filial": "Chelak shahri",
-              "location": {
-                "lat": 39.9132549934573,
-                "lon": 66.8610867919285,
-                "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
-                "landmark": "\"Fayz Osh\" markazi yonida"
-              },
-              "fish": "Oshpaz"
-            }
-          },
-          "cursor": 1
-        },
-        "filial": "Chelak shahri",
+        "__scenes": {},
+        "filial": "Kattaqo'rg'on shahri",
         "location": {
-          "lat": 39.9132549934573,
-          "lon": 66.8610867919285,
-          "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
-          "landmark": "\"Fayz Osh\" markazi yonida"
+          "lat": 39.892333200330526,
+          "lon": 66.26725155133246,
+          "address": "Kattaqo'rg'on shahri, O'rikzor mahallasi, Ulug'bek Barnoyev shoh ko'chasi, 54-uy",
+          "landmark": "Kirpichniy chorraxasida"
         }
       }
     },

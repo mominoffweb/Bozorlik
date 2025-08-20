@@ -197,6 +197,9 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    if (!ctx.message || !ctx.message.text){
+      return;
+    }
     ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.fish = ctx.message.text;
 
@@ -265,7 +268,11 @@ const anketaScene = new Scenes.WizardScene(
     ) {
       handleNavigation(ctx);
       return;
+    } 
+    if (!ctx.wizard.state.data){
+      ctx.wizard.state.data = {};
     }
+    // 
     ctx.wizard.state.data.address = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
