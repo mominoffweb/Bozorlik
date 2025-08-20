@@ -141,6 +141,36 @@
           "landmark": "Kirpichniy chorraxasida"
         }
       }
+    },
+    {
+      "id": "5579267360:5579267360",
+      "data": {
+        "language": "uz",
+        "filial": "Chelak shahri",
+        "location": {
+          "lat": 39.9132549934573,
+          "lon": 66.8610867919285,
+          "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+          "landmark": "\"Fayz Osh\" markazi yonida"
+        },
+        "__scenes": {
+          "current": "ANKETA_SCENE",
+          "state": {
+            "data": {
+              "vakansiya": "Rasta sotuvchisi",
+              "filial": "Chelak shahri",
+              "location": {
+                "lat": 39.9132549934573,
+                "lon": 66.8610867919285,
+                "address": "Chelak shahri, Xo’jaobod MFY, Mashrab ko’chasi, 66A",
+                "landmark": "\"Fayz Osh\" markazi yonida"
+              },
+              "fish": "Rasta sotuvchisi"
+            }
+          },
+          "cursor": 2
+        }
+      }
     }
   ]
 }

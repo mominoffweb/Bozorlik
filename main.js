@@ -334,6 +334,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.motherInfo = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz" ? "Jinsi:" : "Пол:",
@@ -352,6 +353,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.gender = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
@@ -369,6 +371,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.languages = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
@@ -390,6 +393,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.maritalStatus = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
@@ -407,6 +411,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.studentStatus = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
@@ -424,6 +429,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.experience = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
@@ -441,6 +447,7 @@ const anketaScene = new Scenes.WizardScene(
       handleNavigation(ctx);
       return;
     }
+    ctx.wizard.state.data = ctx.wizard.state.data || {};
     ctx.wizard.state.data.salary = ctx.message.text;
     ctx.reply(
       ctx.session.language === "uz"
